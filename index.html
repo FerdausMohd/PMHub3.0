@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laurelcap Property Management Hub 3.0</title>
+    <meta name="color-scheme" content="light only">
+    <style>
+        /* Import Inter font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Century Gothic', 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Focus styles for accessibility */
+        :focus-visible {
+            outline: 3px solid #FF6600;
+            outline-offset: 2px;
+        }
+
+        /* Glass morphism utility classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+        }
+
+        /* Container and layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 30px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), rgba(255, 255, 255, 0.2));
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: #FF6600;
+            border-radius: 12px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Grid layouts */
+        .section-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-row .section {
+            width: 100%;
+        }
+
+        .section {
+            padding: 25px;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Leadership Showcase */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .leadership-grid .leader-card:nth-child(4),
+        .leadership-grid .leader-card:nth-child(5) {
+            grid-column: span 1;
+        }
+
+        .leadership-grid .leader-card:nth-child(4) {
+            grid-column: 1 / 3;
+            grid-row: 2;
+            justify-self: center;
+        }
+
+        .leadership-grid .leader-card:nth-child(5) {
+            grid-column: 2 / 4;
+            grid-row: 2;
+            justify-self: center;
+        }
+
+        .leader-card {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Team Carousel */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.3s ease;
+            will-change: transform;
+        }
+
+        .team-card {
+            min-width: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .leader-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6600, #FF8533);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .leader-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .leader-title {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 102, 0, 0.8);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: #FF6600;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .carousel-nav.prev {
+            left: 10px;
+        }
+
+        .carousel-nav.next {
+            right: 10px;
+        }
+
+        /* Team carousel specific alignment */
+        #teamCarouselNav .carousel-nav {
+            top: 85%;
+        }
+
+        /* Action buttons */
+        .action-btn {
+            background: linear-gradient(135deg, #FF6600, #FF8533);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+        }
+
+        /* Announcements */
+        .announcement {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .announcement.high {
+            background: rgba(255, 102, 0, 0.1);
+            border-left-color: #FF6600;
+        }
+
+        .announcement.medium {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: #FFC107;
+        }
+
+        .announcement.low {
+            background: rgba(40, 167, 69, 0.1);
+            border-left-color: #28A745;
+        }
+
+        /* Team showcase */
+        .team-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #FF6600, #FF8533);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Submissions grid */
+        .submissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submission-tile {
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 102, 0, 0.05);
+            border: 2px solid transparent;
+        }
+
+        .submission-tile:hover,
+        .submission-tile:focus-visible {
+            background: rgba(255, 102, 0, 0.1);
+            border-color: #FF6600;
+            transform: translateY(-3px);
+        }
+
+        .tile-icon {
+            width: 40px;
+            height: 40px;
+            background: #FF6600;
+            border-radius: 8px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .submission-tile:hover .tile-icon,
+        .submission-tile:focus-visible .tile-icon,
+        .link-tile:hover .tile-icon,
+        .link-tile:focus-visible .tile-icon {
+            background: white;
+            color: #FF6600;
+        }
+
+        /* Dashboard stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .stat-card.submitted {
+            background: rgba(40, 167, 69, 0.1);
+            border: 2px solid #28A745;
+        }
+
+        .stat-card.pending {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #FFC107;
+        }
+
+        .stat-card.failed {
+            background: rgba(220, 53, 69, 0.1);
+            border: 2px solid #DC3545;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-details {
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .stat-details small {
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        /* Calendar section */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .calendar-embed {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 102, 0, 0.05);
+        }
+
+        .event-form {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid rgba(255, 102, 0, 0.2);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FF6600;
+        }
+
+        /* Useful links grid */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .link-tile {
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 102, 0, 0.05);
+            border: 2px solid transparent;
+        }
+
+        .link-tile:hover,
+        .link-tile:focus-visible {
+            background: rgba(255, 102, 0, 0.1);
+            border-color: #FF6600;
+            transform: translateY(-3px);
+        }
+
+        /* Feedback tab */
+        .feedback-tab {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            background: linear-gradient(135deg, #FF6600, #FF8533);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-tab:hover {
+            transform: translateY(-50%) rotate(-90deg) translateX(-5px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal[open] {
+            display: block;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .carousel {
+                transition: none !important;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            /* Tablet view - keep side by side layout */
+            .section-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .calendar-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .links-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .section {
+                padding: 20px;
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 8px;
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 8px 12px;
+                margin-bottom: 15px;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                margin-right: 10px;
+            }
+            
+            .header-title {
+                font-size: 16px;
+                line-height: 1.2;
+            }
+            
+            .section-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+            
+            .section {
+                padding: 12px;
+                min-height: auto;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .leadership-grid .leader-card:nth-child(4),
+            .leadership-grid .leader-card:nth-child(5) {
+                grid-column: span 1;
+            }
+
+            .leadership-grid .leader-card:nth-child(4) {
+                grid-column: 1 / 2;
+                grid-row: 2;
+            }
+
+            .leadership-grid .leader-card:nth-child(5) {
+                grid-column: 3 / 4;
+                grid-row: 2;
+            }
+            
+            .leader-card {
+                padding: 8px;
+            }
+            
+            .leader-image {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+            
+            .leader-name {
+                font-size: 12px;
+                margin-bottom: 3px;
+            }
+            
+            .leader-title {
+                font-size: 10px;
+            }
+            
+            .team-image {
+                height: 120px;
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+            
+            .carousel-nav {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+            
+            .carousel-nav.prev {
+                left: 5px;
+            }
+            
+            .carousel-nav.next {
+                right: 5px;
+            }
+            
+            .announcement {
+                padding: 10px;
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+            
+            .submissions-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .submission-tile, .link-tile {
+                padding: 12px;
+                font-size: 13px;
+            }
+            
+            .tile-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .stat-card {
+                padding: 12px;
+            }
+            
+            .stat-number {
+                font-size: 20px;
+            }
+            
+            .stat-details {
+                margin-top: 6px;
+            }
+            
+            .stat-details small {
+                font-size: 11px;
+            }
+            
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .calendar-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .calendar-embed {
+                height: 250px;
+            }
+            
+            .event-form {
+                padding: 12px;
+            }
+            
+            .form-group {
+                margin-bottom: 10px;
+            }
+            
+            .form-group label {
+                font-size: 13px;
+                margin-bottom: 3px;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 8px;
+                font-size: 14px;
+            }
+            
+            .action-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                margin-top: 10px;
+            }
+            
+            .feedback-tab {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                width: 95%;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 5px;
+            }
+            
+            .header {
+                padding: 6px 8px;
+                margin-bottom: 10px;
+            }
+            
+            .logo {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+                margin-right: 8px;
+            }
+            
+            .header-title {
+                font-size: 14px;
+            }
+            
+            .section-row {
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            
+            .section {
+                padding: 10px;
+            }
+            
+            .section-title {
+                font-size: 15px;
+                margin-bottom: 10px;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+            
+            .leader-image {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .leader-name {
+                font-size: 11px;
+            }
+            
+            .leader-title {
+                font-size: 9px;
+            }
+            
+            .team-image {
+                height: 80px;
+                font-size: 12px;
+            }
+            
+            .carousel-nav {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+            
+            .announcement {
+                padding: 8px;
+                font-size: 12px;
+            }
+            
+            .submission-tile, .link-tile {
+                padding: 10px;
+                font-size: 12px;
+            }
+            
+            .tile-icon {
+                width: 25px;
+                height: 25px;
+                font-size: 12px;
+            }
+            
+            .stat-card {
+                padding: 10px;
+            }
+            
+            .stat-number {
+                font-size: 18px;
+            }
+            
+            .stat-details small {
+                font-size: 10px;
+            }
+            
+            .calendar-embed {
+                height: 200px;
+            }
+            
+            .action-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            
+            .feedback-tab {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="description" content="Laurelcap Property Management Hub 3.0 - Leadership, submissions, events, and tools.">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header glass">
+            <div class="logo" aria-hidden="true">LC</div>
+            <h1 class="header-title">Laurelcap Property Management Hub 3.0</h1>
+        </header>
+
+        <!-- Leadership & Announcements Row -->
+        <div class="section-row">
+            <!-- Meet the Leaders -->
+            <section class="section glass" aria-labelledby="leaders-title">
+                <h2 id="leaders-title" class="section-title">Meet the Leaders</h2>
+                <div class="section-content">
+                    <div class="leadership-grid">
+                        <div class="leader-card">
+                            <div class="leader-image" aria-hidden="true">JD</div>
+                            <div class="leader-name">John Doe</div>
+                            <div class="leader-title">Managing Director</div>
+                        </div>
+                        <div class="leader-card">
+                            <div class="leader-image" aria-hidden="true">JS</div>
+                            <div class="leader-name">Jane Smith</div>
+                            <div class="leader-title">Operations Manager</div>
+                        </div>
+                        <div class="leader-card">
+                            <div class="leader-image" aria-hidden="true">MB</div>
+                            <div class="leader-name">Mike Brown</div>
+                            <div class="leader-title">Property Director</div>
+                        </div>
+                        <div class="leader-card">
+                            <div class="leader-image" aria-hidden="true">SL</div>
+                            <div class="leader-name">Sarah Lee</div>
+                            <div class="leader-title">Finance Manager</div>
+                        </div>
+                        <div class="leader-card">
+                            <div class="leader-image" aria-hidden="true">DW</div>
+                            <div class="leader-name">David Wilson</div>
+                            <div class="leader-title">Technical Manager</div>
+                        </div>
+                    </div>
+                    <button class="action-btn" type="button" aria-label="Open HQ support and leadership contacts" onclick="openExternal('#')">HQ Support & Leadership Contacts</button>
+                </div>
+            </section>
+
+            <!-- Announcements -->
+            <section class="section glass" aria-labelledby="announcements-title">
+                <h2 id="announcements-title" class="section-title">Announcements</h2>
+                <div class="section-content">
+                    <div style="flex: 1;" aria-live="polite">
+                        <div class="announcement high">
+                            <strong>High Priority:</strong> Monthly board meeting scheduled for next Friday at 2 PM.
+                        </div>
+                        <div class="announcement medium">
+                            <strong>Medium Priority:</strong> New maintenance protocols effective from next month.
+                        </div>
+                        <div class="announcement low">
+                            <strong>Low Priority:</strong> Office renovation updates - minimal disruption expected.
+                        </div>
+                    </div>
+                    <button class="action-btn" type="button" onclick="openModal('announcementModal')">View All Announcements</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Team Showcase & Submissions Row -->
+        <div class="section-row">
+            <!-- Beyond the Blueprint: Meet the Team -->
+            <section class="section glass" aria-labelledby="team-title">
+                <h2 id="team-title" class="section-title">Beyond the Blueprint: Meet the Team</h2>
+                <div class="section-content">
+                    <div class="carousel-container" id="teamCarouselContainer" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Property teams" aria-live="off">
+                        <div class="carousel" id="teamCarousel">
+                            <div class="team-card" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                                <div class="team-image">Property Team A</div>
+                                <div class="leader-name">Sunrise Gardens</div>
+                            </div>
+                            <div class="team-card" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                                <div class="team-image">Property Team B</div>
+                                <div class="leader-name">Ocean View Residences</div>
+                            </div>
+                            <div class="team-card" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                                <div class="team-image">Property Team C</div>
+                                <div class="leader-name">City Center Plaza</div>
+                            </div>
+                        </div>
+                        <div id="teamCarouselNav">
+                            <button class="carousel-nav prev" type="button" aria-label="Previous slide" onclick="moveCarousel('team', -1)">‹</button>
+                            <button class="carousel-nav next" type="button" aria-label="Next slide" onclick="moveCarousel('team', 1)">›</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submissions & Tracking -->
+            <section class="section glass" aria-labelledby="submissions-title">
+                <h2 id="submissions-title" class="section-title">Submissions & Tracking</h2>
+                <div class="section-content">
+                    <div class="submissions-grid">
+                        <div class="submission-tile" role="button" tabindex="0" aria-label="Open Attendance Summary Submission" onclick="openExternal('#')">
+                            <div class="tile-icon" aria-hidden="true">📊</div>
+                            <div>Attendance Summary Submission</div>
+                        </div>
+                        <div class="submission-tile" role="button" tabindex="0" aria-label="Open LC Payment Progress Tracker" onclick="openExternal('#')">
+                            <div class="tile-icon" aria-hidden="true">💰</div>
+                            <div>LC Payment Progress Tracker</div>
+                        </div>
+                        <div class="submission-tile" role="button" tabindex="0" aria-label="Open Minutes Submission" onclick="openExternal('#')">
+                            <div class="tile-icon" aria-hidden="true">📝</div>
+                            <div>Minute(s) Submission</div>
+                        </div>
+                        <div class="submission-tile" role="button" tabindex="0" aria-label="Open Reports Submission" onclick="openExternal('#')">
+                            <div class="tile-icon" aria-hidden="true">📋</div>
+                            <div>Report(s) Submission</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Submissions Dashboard -->
+        <section class="section glass" aria-labelledby="dashboard-title" style="margin-bottom: 30px;">
+            <h2 id="dashboard-title" class="section-title">Submissions Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card submitted" aria-label="24 submitted">
+                    <div class="stat-number">24</div>
+                    <div>Submitted</div>
+                    <div class="stat-details">
+                        <small>• Attendance: 8<br>• Minutes: 6<br>• Reports: 7<br>• Payments: 3</small>
+                    </div>
+                </div>
+                <div class="stat-card pending" aria-label="8 pending">
+                    <div class="stat-number">8</div>
+                    <div>Pending</div>
+                    <div class="stat-details">
+                        <small>• Attendance: 3<br>• Minutes: 2<br>• Reports: 2<br>• Payments: 1</small>
+                    </div>
+                </div>
+                <div class="stat-card failed" aria-label="2 failed">
+                    <div class="stat-number">2</div>
+                    <div>Failed</div>
+                    <div class="stat-details">
+                        <small>• Minutes: 1<br>• Reports: 1</small>
+                    </div>
+                </div>
+            </div>
+            <button class="action-btn" type="button" onclick="openExternal('https://docs.google.com/spreadsheets')">View Detailed Reports</button>
+        </section>
+
+        <!-- Events Calendar -->
+        <section class="section glass" aria-labelledby="events-title" style="margin-bottom: 30px;">
+            <h2 id="events-title" class="section-title">Events Calendar</h2>
+            <div class="calendar-container">
+                <div>
+                    <iframe class="calendar-embed" title="Google Calendar" src="https://calendar.google.com/calendar/embed?src=primary&ctz=Asia%2FKuala_Lumpur" frameborder="0" scrolling="no"></iframe>
+                </div>
+                <div class="event-form glass-light">
+                    <h3 style="margin-bottom: 20px;">Add New Event</h3>
+                    <form id="eventForm" novalidate>
+                        <div class="form-group">
+                            <label for="propertyName">Property Name</label>
+                            <select id="propertyName" required>
+                                <option value="" disabled selected>Select a property</option>
+                                <option>Sunrise Gardens</option>
+                                <option>Ocean View Residences</option>
+                                <option>City Center Plaza</option>
+                                <option>Mountain View Apartments</option>
+                                <option>Lakeside Condos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" required>
+                                <option>AGM</option>
+                                <option>EGM</option>
+                                <option>Event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+                        <button type="submit" class="action-btn">Add Event</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Useful Links & Tools -->
+        <section class="section glass" aria-labelledby="links-title">
+            <h2 id="links-title" class="section-title">Useful Links & Tools</h2>
+            <div class="links-grid">
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Admin and Accounts FAQ" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">❓</div>
+                    <div>Admin & Accounts (FAQ)</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Commissioner of Building" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">🏢</div>
+                    <div>Commissioner of Building (COB)</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Forms and Templates" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">📄</div>
+                    <div>Forms & Templates</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Master Panel Contractors and Suppliers" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">🔧</div>
+                    <div>Master Panel Contractors & Suppliers</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Meeting Planner" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">📅</div>
+                    <div>Meeting Planner</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Policies and SOPs" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">📋</div>
+                    <div>Policies & SOPs</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Property Portals" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">🌐</div>
+                    <div>Property Portals</div>
+                </div>
+                <div class="link-tile" role="button" tabindex="0" aria-label="Open Resources" onclick="openExternal('#')">
+                    <div class="tile-icon" aria-hidden="true">📚</div>
+                    <div>Resources</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Feedback Tab -->
+    <button class="feedback-tab" type="button" id="feedbackTab" aria-controls="feedbackModal" aria-expanded="false" onclick="openModal('feedbackModal', this)">FEEDBACK</button>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" type="button" aria-label="Close feedback form" onclick="closeModal('feedbackModal')">&times;</button>
+            <h2 id="feedbackTitle" style="margin-bottom: 20px;">Send Feedback</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackName">Your Name</label>
+                    <input type="text" id="feedbackName" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackEmail">Email</label>
+                    <input type="email" id="feedbackEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackCategory">Category</label>
+                    <select id="feedbackCategory">
+                        <option>General Feedback</option>
+                        <option>Bug Report</option>
+                        <option>Feature Request</option>
+                        <option>Technical Issue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackMessage">Message</label>
+                    <textarea id="feedbackMessage" rows="5" style="width: 100%; padding: 10px; border: 2px solid rgba(255, 102, 0, 0.2); border-radius: 8px; font-family: inherit; resize: vertical;" required></textarea>
+                </div>
+                <button type="submit" class="action-btn">Send Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="announcementTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" type="button" aria-label="Close announcements" onclick="closeModal('announcementModal')">&times;</button>
+            <h2 id="announcementTitle" style="margin-bottom: 20px;">All Announcements</h2>
+            <div class="announcement high">
+                <strong>High Priority:</strong> Monthly board meeting scheduled for next Friday at 2 PM. All department heads must attend.
+            </div>
+            <div class="announcement medium">
+                <strong>Medium Priority:</strong> New maintenance protocols effective from next month. Training sessions will be conducted.
+            </div>
+            <div class="announcement low">
+                <strong>Low Priority:</strong> Office renovation updates - minimal disruption expected during working hours.
+            </div>
+            <div class="announcement medium">
+                <strong>Medium Priority:</strong> Updated security procedures for all properties. Please review the new guidelines.
+            </div>
+            <div class="announcement low">
+                <strong>Low Priority:</strong> Holiday schedule for the upcoming festive season has been published.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // External opener with visual feedback
+        function openExternal(url) {
+            const active = document.activeElement;
+            if (active) {
+                active.style.opacity = '0.7';
+                setTimeout(() => { active.style.opacity = '1'; }, 300);
+            }
+            window.open(url, '_blank', 'noopener');
+        }
+
+        // Carousel functionality
+        const currentSlide = { leader: 0, team: 0 };
+
+        function moveCarousel(type, direction) {
+            const carousel = document.getElementById(type + 'Carousel');
+            if (!carousel) return;
+            const slides = carousel.children;
+            const totalSlides = slides.length;
+            currentSlide[type] = (currentSlide[type] + direction + totalSlides) % totalSlides;
+            const translateX = -currentSlide[type] * 100;
+            carousel.style.transform = `translateX(${translateX}%)`;
+            // Update aria-label slide positions
+            if (type === 'team') {
+                [...slides].forEach((slide, index) => {
+                    slide.setAttribute('aria-label', `${index + 1} of ${totalSlides}${index === currentSlide[type] ? ' (current)' : ''}`);
+                });
+            }
+        }
+
+        // Auto-rotate team carousel unless user prefers reduced motion
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+            setInterval(() => moveCarousel('team', 1), 7000);
+        }
+
+        // Touch support for carousel
+        (function enableTouchForTeamCarousel() {
+            const container = document.getElementById('teamCarouselContainer');
+            if (!container) return;
+            let startX = 0;
+            let deltaX = 0;
+            const threshold = 40; // px
+            container.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                deltaX = 0;
+            }, { passive: true });
+            container.addEventListener('touchmove', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                deltaX = e.touches[0].clientX - startX;
+            }, { passive: true });
+            container.addEventListener('touchend', () => {
+                if (Math.abs(deltaX) > threshold) {
+                    moveCarousel('team', deltaX < 0 ? 1 : -1);
+                }
+                startX = 0;
+                deltaX = 0;
+            });
+        })();
+
+        // Keyboard support for carousel
+        (function enableKeyboardForTeamCarousel() {
+            const container = document.getElementById('teamCarouselContainer');
+            if (!container) return;
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); moveCarousel('team', 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); moveCarousel('team', -1); }
+            });
+        })();
+
+        // Modal functionality with focus management
+        const focusableSelector = [
+            'a[href]', 'area[href]', 'input:not([disabled])', 'select:not([disabled])', 'textarea:not([disabled])',
+            'button:not([disabled])', 'iframe', 'object', 'embed', '[contenteditable]', '[tabindex]:not([tabindex="-1"])'
+        ].join(',');
+        let lastOpener = null;
+
+        function openModal(modalId, openerBtn) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            lastOpener = openerBtn || document.activeElement || null;
+            modal.setAttribute('open', '');
+            modal.removeAttribute('aria-hidden');
+            document.body.style.overflow = 'hidden';
+            const focusables = modal.querySelectorAll(focusableSelector);
+            if (focusables.length) focusables[0].focus();
+
+            // Trap focus
+            modal.addEventListener('keydown', trapFocus);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.removeAttribute('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = 'auto';
+            modal.removeEventListener('keydown', trapFocus);
+            if (lastOpener && typeof lastOpener.focus === 'function') {
+                lastOpener.focus();
+            }
+        }
+
+        function trapFocus(e) {
+            if (e.key !== 'Tab') return;
+            const modal = e.currentTarget;
+            const focusables = [...modal.querySelectorAll(focusableSelector)].filter(el => el.offsetParent !== null);
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+            } else {
+                if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        }
+
+        // Close modal with ESC and clicking on backdrop
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModalEl = document.querySelector('.modal[open]');
+                if (openModalEl) closeModal(openModalEl.id);
+            }
+        });
+        window.addEventListener('click', (event) => {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // Enhance clickable tiles to respond to Enter/Space
+        function enableKeyboardActivation(selector) {
+            document.querySelectorAll(selector).forEach(el => {
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        el.click();
+                    }
+                });
+            });
+        }
+        enableKeyboardActivation('.submission-tile, .link-tile');
+
+        // Event form submission with robust Google Calendar date handling
+        function formatLocalDateTimeForGoogle(dateStr, timeStr) {
+            // Expects YYYY-MM-DD and HH:MM; returns YYYYMMDDTHHMMSS (local time)
+            const [y, m, d] = dateStr.split('-');
+            const [hh, mm] = timeStr.split(':');
+            return `${y}${m}${d}T${hh}${mm}00`;
+        }
+
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const propertyName = document.getElementById('propertyName').value;
+            const eventType = document.getElementById('eventType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const startTime = document.getElementById('startTime').value;
+            const endTime = document.getElementById('endTime').value;
+
+            // Basic validation
+            if (!propertyName || !eventType || !eventDate || !startTime || !endTime) {
+                alert('Please complete all fields.');
+                return;
+            }
+
+            const start = new Date(`${eventDate}T${startTime}`);
+            const end = new Date(`${eventDate}T${endTime}`);
+            if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+                alert('Please enter a valid date and times.');
+                return;
+            }
+            if (end <= start) {
+                alert('End time must be after start time.');
+                return;
+            }
+
+            const eventTitle = `${eventType} - ${propertyName}`;
+            const startDateTime = formatLocalDateTimeForGoogle(eventDate, startTime);
+            const endDateTime = formatLocalDateTimeForGoogle(eventDate, endTime);
+
+            // Include calendar timezone to align with embedded calendar
+            const ctz = 'Asia/Kuala_Lumpur';
+            const details = 'Event created via Laurelcap PM Hub';
+
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDateTime}/${endDateTime}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(propertyName)}&ctz=${encodeURIComponent(ctz)}`;
+
+            window.open(calendarUrl, '_blank', 'noopener');
+            this.reset();
+            alert('Event details prepared! Google Calendar will open in a new tab.');
+        });
+
+        // Feedback form submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your feedback! We will review it shortly.');
+            closeModal('feedbackModal');
+            this.reset();
+        });
+
+        // Smooth scrolling for better UX (only for in-page anchors)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
